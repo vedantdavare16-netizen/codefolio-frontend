@@ -15,9 +15,6 @@ function Dashboard() {
     liveLink: "",
   });
 
-  const [editingProjectId, setEditingProjectId] = useState(null);
-  const [editData, setEditData] = useState({});
-
   useEffect(() => {
     const token = localStorage.getItem("token");
 
@@ -240,3 +237,4 @@ function Dashboard() {
 }
 
 export default Dashboard;
+
