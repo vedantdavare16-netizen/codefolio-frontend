@@ -65,6 +65,72 @@ function ProfilePage() {
       </div>
 
     </div>
+    {/* Contact Section */}
+<div style={{
+  marginTop: "50px",
+  background: "#1e293b",
+  padding: "30px",
+  borderRadius: "12px"
+}}>
+  <h2 style={{ marginBottom: "20px" }}>Contact Me</h2>
+
+  <form onSubmit={(e) => {
+    e.preventDefault();
+    alert("Message sent! (Demo)");
+  }}>
+    <input
+      type="text"
+      placeholder="Your Name"
+      required
+      style={{
+        width: "100%",
+        padding: "10px",
+        marginBottom: "10px",
+        borderRadius: "6px",
+        border: "none"
+      }}
+    />
+
+    <input
+      type="email"
+      placeholder="Your Email"
+      required
+      style={{
+        width: "100%",
+        padding: "10px",
+        marginBottom: "10px",
+        borderRadius: "6px",
+        border: "none"
+      }}
+    />
+
+    <textarea
+      placeholder="Your Message"
+      required
+      style={{
+        width: "100%",
+        padding: "10px",
+        marginBottom: "10px",
+        borderRadius: "6px",
+        border: "none"
+      }}
+    />
+
+    <button
+      type="submit"
+      style={{
+        background: "#2563eb",
+        color: "white",
+        padding: "10px 20px",
+        border: "none",
+        borderRadius: "6px",
+        cursor: "pointer"
+      }}
+    >
+      Send Message
+    </button>
+  </form>
+</div>
   </div>
 );
 }

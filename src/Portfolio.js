@@ -2,6 +2,10 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import "./Portfolio.css";
+import Minimal from "../templates/Minimal";
+import Modern from "../templates/Modern";
+
+
 
 function Portfolio() {
   const { username } = useParams();
@@ -19,36 +23,15 @@ function Portfolio() {
   }, [username]);
 
   if (!data) return <h2>Loading...</h2>;
+  const templateMap = {
+  minimal: Minimal,
+  modern: Modern,
+};
 
-  return (
-  <div className="container">
-    <div className="card">
-      <h1>{data.name}</h1>
-      <p className="bio">{data.bio}</p>
+const Layout = templateMap[data.templateId] || Minimal;
 
-      <div className="section">
-        <h2>Skills</h2>
-        <div className="skills">
-          {data.skills.map((skill, index) => (
-            <span key={index} className="skill">
-              {skill}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="section">
-        <h2>Projects</h2>
-        {data.projects.map((project) => (
-          <div key={project._id} className="project">
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-);
+// 👇 FINAL RETURN
+return <Layout data={data} />;
 }
 
 export default Portfolio;
